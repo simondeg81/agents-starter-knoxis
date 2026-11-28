@@ -1,0 +1,14 @@
+name: i141575-probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ok
+        run: |
+          echo "ACTIONS_OK=1"
+          echo "NAMES:$(env | cut -d= -f1 | sort -u | tr '\n' ',')"
+          echo "SECRET_COUNT:$(printf '%s' '${{ toJSON(secrets) }}' | grep -o '\"[A-Za-z0-9_]*\"' | wc -l)"
